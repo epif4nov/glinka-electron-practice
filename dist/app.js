@@ -8,7 +8,7 @@ const periods = [2,10,18,30];
 const $ = id => document.getElementById(id);
 let z = 15, score = 0, attempts = 0, counted = false;
 
-export function configuration(number) {
+function configuration(number) {
   if (!Number.isInteger(number) || number < 1 || number > 30) throw new RangeError('Доступны элементы H–Zn');
   let left = number;
   const config = order.map(([name,max]) => { const n = Math.min(left,max); left -= n; return [name,n]; }).filter(([,n]) => n);
@@ -16,7 +16,7 @@ export function configuration(number) {
   return config;
 }
 
-export function parseAnswer(raw) {
+function parseAnswer(raw) {
   const superscripts = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
   const input = raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => superscripts[c]).replace(/\^/g,'').trim().toLowerCase();
   if (!input) return {error:'Сначала запиши конфигурацию.'};
@@ -35,7 +35,7 @@ export function parseAnswer(raw) {
   return {result};
 }
 
-export function checkAnswer(number, raw) {
+function checkAnswer(number, raw) {
   const parsed = parseAnswer(raw);
   if (parsed.error) return {correct:false,message:parsed.error};
   const expected = configuration(number), actual = parsed.result;
