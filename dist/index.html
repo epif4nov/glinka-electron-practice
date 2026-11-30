@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a30">
+  <meta name="theme-color" content="#f7f7f2">
   <meta name="description" content="Тренажёр электронных конфигураций атомов: составляйте, проверяйте и разбирайте ответы.">
-  <title>Орбиталь — практика электронных конфигураций</title>
+  <title>ОРБИТАЛЬ — электронные конфигурации</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
 <body>
   <main class="shell">
-    <header class="topbar"><div class="brand"><span class="brand-mark">◉</span><span>ОРБИТАЛЬ</span></div><span class="top-note">Практика по общей химии</span></header>
-    <section class="intro"><div><p class="eyebrow">ГЛИНКА · СТРОЕНИЕ АТОМА</p><h1>Составь электронную<br><em>конфигурацию</em></h1><p class="lead">Выбирай элемент, распределяй электроны по подуровням и сразу узнавай, где ошибся.</p></div><div class="progress-card"><span>РЕЗУЛЬТАТ СЕССИИ</span><strong id="score">0 / 0</strong><small>верных ответов</small></div></section>
+    <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>ОРБИТАЛЬ</span></div><span class="top-note">ИНТЕРАКТИВНАЯ ЛАБОРАТОРНАЯ / 01</span></header>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy"><p class="eyebrow"><span class="eyebrow-square"></span> ГЛИНКА / ОБЩАЯ ХИМИЯ / СТРОЕНИЕ АТОМА</p><h1 id="page-title">ЭЛЕКТРОННАЯ<br><span>КОНФИГУРАЦИЯ<span class="period">.</span></span></h1><p class="lead">Тридцать элементов. Один вопрос: куда попадает каждый электрон? Составь конфигурацию и проверь свой ход мысли.</p></div>
+      <div class="hero-side"><div class="orbit-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><span class="nucleus"></span><span class="electron electron-one"></span><span class="electron electron-two"></span></div><div class="progress-card"><span>СЧЁТ / СЕССИЯ</span><strong id="score">0 / 0</strong><small>решено верно</small></div></div>
+    </section>
     <section class="workspace" aria-label="Упражнение">
-      <div class="task-head"><span class="section-label">ТЕКУЩИЙ ЭЛЕМЕНТ</span><label class="pick">Выбрать элемент <select id="element-select" aria-label="Выбрать элемент"></select></label></div>
-      <div class="task-row"><div class="element-card"><span class="atomic-number" id="atomic-number"></span><strong id="symbol"></strong><span id="element-name"></span></div><div class="task-copy"><p class="task-title">Нейтральный атом</p><p>В атоме <strong id="electrons"></strong> электронов. Запиши полную конфигурацию в порядке заполнения подуровней.</p><div class="chips"><span id="period-chip"></span><span id="block-chip"></span></div></div></div>
-      <form id="answer-form"><label for="answer">ТВОЙ ОТВЕТ</label><div class="answer-wrap"><input id="answer" type="text" autocomplete="off" spellcheck="false" placeholder="Например: 1s2 2s2 2p6 3s2 3p3" aria-describedby="format-help"><button type="submit" class="primary">Проверить</button></div><p id="format-help" class="field-help">Пиши 1s2 2s2… Пробелы, дефисы, запятые и запись 1s² тоже подходят.</p></form>
+      <div class="task-head"><span class="section-label">01 / ЗАДАНИЕ</span><label class="pick">ЭЛЕМЕНТ <select id="element-select" aria-label="Выбрать элемент"></select></label></div>
+      <div class="task-row"><div class="element-card"><span class="atomic-number" id="atomic-number"></span><strong id="symbol"></strong><span id="element-name"></span></div><div class="task-copy"><p class="task-title">РАСПРЕДЕЛИ<br>ЭЛЕКТРОНЫ</p><p>Перед тобой нейтральный атом. У него <strong id="electrons"></strong> электронов. Запиши полную конфигурацию в порядке заполнения подуровней.</p><div class="chips"><span id="period-chip"></span><span id="block-chip"></span></div></div></div>
+      <form id="answer-form"><label for="answer">02 / ТВОЯ КОНФИГУРАЦИЯ</label><div class="answer-wrap"><input id="answer" type="text" autocomplete="off" spellcheck="false" placeholder="1s2 2s2 2p6 3s2 3p3" aria-describedby="format-help"><button type="submit" class="primary">ПРОВЕРИТЬ</button></div><p id="format-help" class="field-help">Пиши 1s2 2s2… Допустимы пробелы, дефисы, запятые и надстрочные цифры: 1s².</p></form>
       <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
-      <div class="actions"><button id="hint" type="button" class="text-button">Подсказка</button><button id="reveal" type="button" class="text-button">Показать решение</button><button id="next" type="button" class="next-button">Другой элемент</button></div>
+      <div class="actions"><button id="hint" type="button" class="text-button">ПОКАЗАТЬ ПОДСКАЗКУ</button><button id="reveal" type="button" class="text-button">ПОКАЗАТЬ РЕШЕНИЕ</button><button id="next" type="button" class="next-button">СЛЕДУЮЩИЙ ЭЛЕМЕНТ <span aria-hidden="true">↗</span></button></div>
       <div id="hint-panel" class="info-panel" hidden></div><div id="solution" class="solution" hidden></div>
     </section>
-    <footer><span>Порядок: 1s → 2s → 2p → 3s → 3p → 4s → 3d</span><span>Вместимость: s² · p⁶ · d¹⁰</span></footer>
+    <footer><span>ПОРЯДОК ЗАПОЛНЕНИЯ<br><strong>1s → 2s → 2p → 3s → 3p → 4s → 3d</strong></span><span>ВМЕСТИМОСТЬ ПОДУРОВНЕЙ<br><strong>s² / p⁶ / d¹⁰</strong></span><span>© ОРБИТАЛЬ / УЧЕБНЫЙ ТРЕНАЖЁР</span></footer>
   </main>
 </body>
 </html>
